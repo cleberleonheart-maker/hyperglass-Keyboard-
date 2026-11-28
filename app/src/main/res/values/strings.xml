@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperGlass IME</string>
+    <string name="ime_name">HyperGlass Keyboard</string>
+    <string name="settings_title">Configurações do HyperGlass</string>
+    <string name="subtype_pt_BR">Português (Brasil)</string>
+    <string name="subtype_en_US">English (US)</string>
+
+    <string name="action_enter">Enter</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_send">Enviar</string>
+    <string name="action_go">Ir</string>
+    <string name="action_next">Próximo</string>
+    <string name="action_done">OK</string>
+
+    <string name="clipboard_title">Área de transferência</string>
+    <string name="clipboard_clear">Limpar</string>
+
+    <string name="category_appearance">Aparência</string>
+    <string name="category_behavior">Comportamento</string>
+    <string name="category_setup">Configuração</string>
+
+    <string name="pref_theme_title">Tema</string>
+    <string name="pref_theme_summary">Sistema, claro, escuro ou cores especiais</string>
+    <string name="theme_system">Seguir o sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_violet">Violeta</string>
+    <string name="theme_emerald">Esmeralda</string>
+    <string name="theme_sunset">Pôr do sol</string>
+
+    <string name="pref_key_height_title">Altura das teclas</string>
+    <string name="pref_landscape_height_title">Altura na horizontal</string>
+    <string name="landscape_height_small">Pequena (40%)</string>
+    <string name="landscape_height_normal">Normal (48%)</string>
+    <string name="landscape_height_large">Grande (56%)</string>
+    <string name="landscape_height_extra">Extra (64%)</string>
+    <string name="key_height_compact">Compacta</string>
+    <string name="key_height_normal">Normal</string>
+    <string name="key_height_tall">Alta</string>
+    <string name="pref_number_row_title">Linha de números</string>
+    <string name="pref_key_preview_title">Prévia ao digitar</string>
+
+    <string name="pref_one_hand_title">Modo uma mão</string>
+    <string name="one_hand_off">Desligado</string>
+    <string name="one_hand_left">Alinhado à esquerda</string>
+    <string name="one_hand_right">Alinhado à direita</string>
+
+    <string name="pref_sound_title">Som das teclas</string>
+    <string name="pref_vibrate_title">Vibração das teclas</string>
+    <string name="pref_suggestions_title">Sugestões de palavras</string>
+    <string name="pref_auto_cap_title">Maiúscula automática</string>
+    <string name="pref_clipboard_title">Histórico da área de transferência</string>
+
+    <string name="pref_language_title">Idioma das sugestões</string>
+    <string name="language_pt">Português</string>
+    <string name="language_en">Inglês</string>
+
+    <string name="enable_ime_title">Ativar o teclado</string>
+    <string name="enable_ime_summary">Habilite o HyperGlass em Configurações do sistema</string>
+
+    <string-array name="theme_values">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>ocean</item>
+        <item>violet</item>
+        <item>emerald</item>
+        <item>sunset</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>@string/theme_system</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+        <item>@string/theme_ocean</item>
+        <item>@string/theme_violet</item>
+        <item>@string/theme_emerald</item>
+        <item>@string/theme_sunset</item>
+    </string-array>
+
+    <string-array name="key_height_values">
+        <item>48</item>
+        <item>54</item>
+        <item>62</item>
+    </string-array>
+    <string-array name="key_height_entries">
+        <item>@string/key_height_compact</item>
+        <item>@string/key_height_normal</item>
+        <item>@string/key_height_tall</item>
+    </string-array>
+
+    <string-array name="landscape_height_values">
+        <item>40</item>
+        <item>48</item>
+        <item>56</item>
+        <item>64</item>
+    </string-array>
+    <string-array name="landscape_height_entries">
+        <item>@string/landscape_height_small</item>
+        <item>@string/landscape_height_normal</item>
+        <item>@string/landscape_height_large</item>
+        <item>@string/landscape_height_extra</item>
+    </string-array>
+
+    <string-array name="one_hand_values">
+        <item>off</item>
+        <item>left</item>
+        <item>right</item>
+    </string-array>
+    <string-array name="one_hand_entries">
+        <item>@string/one_hand_off</item>
+        <item>@string/one_hand_left</item>
+        <item>@string/one_hand_right</item>
+    </string-array>
+
+    <string-array name="language_values">
+        <item>pt</item>
+        <item>en</item>
+    </string-array>
+    <string-array name="language_entries">
+        <item>@string/language_pt</item>
+        <item>@string/language_en</item>
+    </string-array>
+
+    <string-array name="emoji_category_labels">
+        <item>😀</item>
+        <item>👋</item>
+        <item>👍</item>
+        <item>❤️</item>
+        <item>🐱</item>
+        <item>🍕</item>
+        <item>💡</item>
+        <item>🏁</item>
+    </string-array>
+
+    <string-array name="emoji_smileys">
+        <item>😀</item><item>😃</item><item>😄</item><item>😁</item><item>😆</item><item>😅</item>
+        <item>😂</item><item>🤣</item><item>😊</item><item>😇</item><item>🙂</item><item>🙃</item>
+        <item>😉</item><item>😌</item><item>😍</item><item>🥰</item><item>😘</item><item>😋</item>
+        <item>😜</item><item>🤪</item><item>😝</item><item>🤑</item><item>🤗</item><item>🤭</item>
+        <item>🤔</item><item>🤐</item><item>🤨</item><item>😐</item><item>😑</item><item>😶</item>
+        <item>😏</item><item>😒</item><item>🙄</item><item>😬</item><item>😥</item><item>😮</item>
+        <item>🤯</item><item>😳</item><item>🥵</item><item>🥶</item><item>😱</item><item>😨</item>
+        <item>😰</item><item>😭</item><item>😢</item><item>😞</item><item>😔</item><item>😟</item>
+        <item>😕</item><item>🙁</item><item>😣</item><item>😖</item><item>😫</item><item>😩</item>
+        <item>🥱</item><item>😴</item><item>😷</item><item>🤒</item><item>🤕</item><item>🤢</item>
+        <item>🤮</item><item>🤧</item><item>🥳</item><item>😎</item><item>🤓</item><item>🧐</item>
+    </string-array>
+
+    <string-array name="emoji_people">
+        <item>👶</item><item>🧒</item><item>👦</item><item>👧</item><item>🧑</item><item>👨</item>
+        <item>👩</item><item>🧓</item><item>👴</item><item>👵</item><item>👨‍💻</item><item>👩‍💻</item>
+        <item>👨‍🍳</item><item>👩‍🍳</item><item>👨‍⚕️</item><item>👩‍⚕️</item><item>👨‍🎓</item><item>👩‍🎓</item>
+        <item>🕵️</item><item>🧙</item><item>🧝</item><item>🦸</item><item>🦹</item><item>🧑‍🚀</item>
+        <item>👮</item><item>👷</item><item>💂</item><item>🥷</item><item>👑</item><item>👒</item>
+        <item>🎩</item><item>🧢</item><item>⛑️</item><item>📿</item><item>💍</item><item>👓</item>
+        <item>🕶️</item><item>🥽</item><item>👔</item><item>👕</item><item>👖</item><item>🧣</item>
+        <item>🧤</item><item>🧦</item><item>👗</item><item>👘</item><item>🥻</item><item>🩴</item>
+    </string-array>
+
+    <string-array name="emoji_gestures">
+        <item>👋</item><item>🤚</item><item>🖐️</item><item>✋</item><item>🖖</item><item>👌</item>
+        <item>🤌</item><item>🤏</item><item>✌️</item><item>🤞</item><item>🤟</item><item>🤘</item>
+        <item>🤙</item><item>👈</item><item>👉</item><item>👆</item><item>👇</item><item>☝️</item>
+        <item>👍</item><item>👎</item><item>✊</item><item>👊</item><item>🤛</item><item>🤜</item>
+        <item>👏</item><item>🙌</item><item>👐</item><item>🤲</item><item>🤝</item><item>🙏</item>
+        <item>💪</item><item>🦾</item><item>👀</item><item>👁️</item><item>🧠</item><item>🫀</item>
+    </string-array>
+
+    <string-array name="emoji_hearts">
+        <item>❤️</item><item>🧡</item><item>💛</item><item>💚</item><item>💙</item><item>💜</item>
+        <item>🖤</item><item>🤍</item><item>🤎</item><item>💔</item><item>❣️</item><item>💕</item>
+        <item>💞</item><item>💓</item><item>💗</item><item>💖</item><item>💘</item><item>💝</item>
+        <item>💟</item><item>☮️</item><item>✝️</item><item>☪️</item><item>🕉️</item><item>☸️</item>
+        <item>✡️</item><item>🔯</item><item>🕯️</item><item>💫</item><item>⭐</item><item>🌟</item>
+        <item>✨</item><item>⚡</item><item>🔥</item><item>💥</item><item>💯</item><item>🎯</item>
+    </string-array>
+
+    <string-array name="emoji_animals">
+        <item>🐶</item><item>🐱</item><item>🐭</item><item>🐹</item><item>🐰</item><item>🦊</item>
+        <item>🐻</item><item>🐼</item><item>🐨</item><item>🐯</item><item>🦁</item><item>🐮</item>
+        <item>🐷</item><item>🐸</item><item>🐵</item><item>🐔</item><item>🐧</item><item>🐦</item>
+        <item>🦆</item><item>🦅</item><item>🦉</item><item>🦇</item><item>🐺</item><item>🐗</item>
+        <item>🐴</item><item>🦄</item><item>🐝</item><item>🦋</item><item>🐌</item><item>🐞</item>
+        <item>🐜</item><item>🕷️</item><item>🐢</item><item>🐍</item><item>🦎</item><item>🐙</item>
+        <item>🐠</item><item>🐟</item><item>🐬</item><item>🐳</item><item>🦈</item><item>🐊</item>
+    </string-array>
+
+    <string-array name="emoji_food">
+        <item>🍎</item><item>🍐</item><item>🍊</item><item>🍋</item><item>🍌</item><item>🍉</item>
+        <item>🍇</item><item>🍓</item><item>🫐</item><item>🍈</item><item>🍒</item><item>🍑</item>
+        <item>🥭</item><item>🍍</item><item>🥥</item><item>🥝</item><item>🍅</item><item>🍆</item>
+        <item>🥑</item><item>🥦</item><item>🥬</item><item>🌽</item><item>🥕</item><item>🧄</item>
+        <item>🧅</item><item>🥔</item><item>🍞</item><item>🥐</item><item>🥖</item><item>🧀</item>
+        <item>🍕</item><item>🍔</item><item>🌮</item><item>🌯</item><item>🍜</item><item>🍣</item>
+        <item>🍦</item><item>🍰</item><item>🍫</item><item>☕</item><item>🍵</item><item>🍺</item>
+    </string-array>
+
+    <string-array name="emoji_objects">
+        <item>💡</item><item>🔦</item><item>🕯️</item><item>📱</item><item>💻</item><item>⌨️</item>
+        <item>🖥️</item><item>🖨️</item><item>📷</item><item>🎥</item><item>🎧</item><item>🎵</item>
+        <item>🎸</item><item>🎹</item><item>🎺</item><item>🎮</item><item>🎲</item><item>🧩</item>
+        <item>📚</item><item>📖</item><item>📝</item><item>✏️</item><item>📌</item><item>📎</item>
+        <item>📁</item><item>📂</item><item>🔒</item><item>🔑</item><item>🔔</item><item>⏰</item>
+        <item>⌛</item><item>🧭</item><item>🚗</item><item>🚕</item><item>🚌</item><item>🚲</item>
+        <item>✈️</item><item>🚀</item><item>🛰️</item><item>🌍</item><item>🌙</item><item>☀️</item>
+    </string-array>
+
+    <string-array name="emoji_flags">
+        <item>🇧🇷</item><item>🇵🇹</item><item>🇺🇸</item><item>🇬🇧</item><item>🇪🇸</item><item>🇫🇷</item>
+        <item>🇩🇪</item><item>🇮🇹</item><item>🇯🇵</item><item>🇰🇷</item><item>🇨🇳</item><item>🇮🇳</item>
+        <item>🇷🇺</item><item>🇺🇦</item><item>🇨🇦</item><item>🇲🇽</item><item>🇦🇷</item><item>🇨🇱</item>
+        <item>🏳️</item><item>🏴</item><item>🏁</item><item>🏳️‍🌈</item><item>🏴‍☠️</item><item>🇪🇺</item>
+    </string-array>
+</resources>

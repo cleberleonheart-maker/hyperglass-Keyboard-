@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootInput"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ime_background_light"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <TextView
+            android:id="@+id/suggestion1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="#1B2733"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/suggestion2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="#1B2733"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/suggestion3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="#1B2733"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btnEmoji"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="😀"
+            android:textColor="#1B2733"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/btnClipboard"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="📋"
+            android:textColor="#1B2733"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/btnTheme"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="◐"
+            android:textColor="#1B2733"
+            android:textSize="19sp" />
+
+        <TextView
+            android:id="@+id/btnOneHand"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="↔"
+            android:textColor="#1B2733"
+            android:textSize="19sp" />
+
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="⚙"
+            android:textColor="#1B2733"
+            android:textSize="19sp" />
+
+        <TextView
+            android:id="@+id/btnTranslate"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="🌐"
+            android:textColor="#1B2733"
+            android:textSize="18sp" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/panelContainer"
+        android:layout_width="match_parent"
+        android:layout_height="216dp"
+        android:visibility="gone" />
+
+    <com.hyperglass.ime.GlassKeyboardView
+        android:id="@+id/keyboardView"
+        android:layout_width="match_parent"
+        android:layout_height="216dp"
+        android:labelTextSize="20sp"
+        android:keyTextSize="20sp"
+        android:shadowColor="#33000000"
+        android:shadowRadius="1" />
+
+</LinearLayout>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/category_appearance">
+
+        <ListPreference
+            android:defaultValue="system"
+            android:entries="@array/theme_entries"
+            android:entryValues="@array/theme_values"
+            android:key="theme"
+            android:summary="@string/pref_theme_summary"
+            android:title="@string/pref_theme_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="54"
+            android:entries="@array/key_height_entries"
+            android:entryValues="@array/key_height_values"
+            android:key="key_height"
+            android:title="@string/pref_key_height_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="48"
+            android:entries="@array/landscape_height_entries"
+            android:entryValues="@array/landscape_height_values"
+            android:key="landscape_height"
+            android:title="@string/pref_landscape_height_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="number_row"
+            android:title="@string/pref_number_row_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="key_preview"
+            android:title="@string/pref_key_preview_title" />
+
+        <ListPreference
+            android:defaultValue="off"
+            android:entries="@array/one_hand_entries"
+            android:entryValues="@array/one_hand_values"
+            android:key="one_hand"
+            android:title="@string/pref_one_hand_title"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_behavior">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="sound"
+            android:title="@string/pref_sound_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="vibrate"
+            android:title="@string/pref_vibrate_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="suggestions"
+            android:title="@string/pref_suggestions_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="auto_cap"
+            android:title="@string/pref_auto_cap_title" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="clipboard"
+            android:title="@string/pref_clipboard_title" />
+
+        <ListPreference
+            android:defaultValue="pt"
+            android:entries="@array/language_entries"
+            android:entryValues="@array/language_values"
+            android:key="language"
+            android:title="@string/pref_language_title"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_setup">
+
+        <Preference
+            android:key="enable_ime"
+            android:summary="@string/enable_ime_summary"
+            android:title="@string/enable_ime_title" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

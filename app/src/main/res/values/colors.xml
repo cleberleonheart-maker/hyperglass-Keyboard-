@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glass_accent">#2B7FFF</color>
+    <color name="glass_accent_dark">#8AB4FF</color>
+    <color name="glass_surface">#F5F9FF</color>
+    <color name="glass_text">#1B2733</color>
+</resources>
