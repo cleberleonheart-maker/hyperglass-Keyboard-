@@ -93,6 +93,11 @@
             android:summary="@string/enable_ime_summary"
             android:title="@string/enable_ime_title" />
 
+        <Preference
+            android:key="check_updates"
+            android:summary="@string/check_updates_summary"
+            android:title="@string/check_updates_title" />
+
     </PreferenceCategory>
 
 </PreferenceScreen>

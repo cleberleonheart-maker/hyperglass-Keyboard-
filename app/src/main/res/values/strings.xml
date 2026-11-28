@@ -60,6 +60,14 @@
     <string name="enable_ime_title">Ativar o teclado</string>
     <string name="enable_ime_summary">Habilite o HyperGlass em Configurações do sistema</string>
 
+    <string name="check_updates_title">Verificar atualizações</string>
+    <string name="check_updates_summary">Versão atual: %1$s</string>
+    <string name="check_updates_checking">Verificando atualizações...</string>
+    <string name="update_none">Você já está na versão mais recente.</string>
+    <string name="update_error">Não foi possível verificar atualizações.</string>
+    <string name="update_available_title">Atualização %1$s disponível</string>
+    <string name="update_download">Baixar</string>
+
     <string-array name="theme_values">
         <item>system</item>
         <item>light</item>
