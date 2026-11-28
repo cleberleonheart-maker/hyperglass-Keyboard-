@@ -48,6 +48,7 @@
         <Key
             android:codes="-5"
             android:isModifier="true"
+            android:isRepeatable="true"
             android:keyEdgeFlags="right"
             android:keyLabel="⌫"
             android:keyWidth="12%p" />

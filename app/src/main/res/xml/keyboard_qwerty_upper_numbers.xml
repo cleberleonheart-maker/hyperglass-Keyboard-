@@ -21,13 +21,13 @@
     <Row>
         <Key android:codes="113" android:keyEdgeFlags="left" android:keyLabel="Q" />
         <Key android:codes="119" android:keyLabel="W" />
-        <Key android:codes="101" android:keyLabel="E" />
-        <Key android:codes="114" android:keyLabel="R" />
-        <Key android:codes="116" android:keyLabel="T" />
-        <Key android:codes="121" android:keyLabel="Y" />
-        <Key android:codes="117" android:keyLabel="U" />
-        <Key android:codes="105" android:keyLabel="I" />
-        <Key android:codes="111" android:keyLabel="O" />
+        <Key android:codes="101" android:keyLabel="E" android:popupCharacters="ÈÉÊËĘĖĒĚ" />
+        <Key android:codes="114" android:keyLabel="R" android:popupCharacters="ŘŔ" />
+        <Key android:codes="116" android:keyLabel="T" android:popupCharacters="ŤŢȚ" />
+        <Key android:codes="121" android:keyLabel="Y" android:popupCharacters="ÝŸŶ" />
+        <Key android:codes="117" android:keyLabel="U" android:popupCharacters="ÙÚÛÜŪŮŰŲ" />
+        <Key android:codes="105" android:keyLabel="I" android:popupCharacters="ÌÍÎÏĪĮİ" />
+        <Key android:codes="111" android:keyLabel="O" android:popupCharacters="ÒÓÔÕÖØŌŒŐ" />
         <Key android:codes="112" android:keyEdgeFlags="right" android:keyLabel="P" />
     </Row>
 
@@ -39,15 +39,15 @@
             android:keyEdgeFlags="left"
             android:keyLabel="⇧"
             android:keyWidth="12%p" />
-        <Key android:codes="65" android:keyLabel="A" />
-        <Key android:codes="83" android:keyLabel="S" />
-        <Key android:codes="68" android:keyLabel="D" />
+        <Key android:codes="65" android:keyLabel="A" android:popupCharacters="ÀÁÂÃÄÅÆĀĂĄ" />
+        <Key android:codes="83" android:keyLabel="S" android:popupCharacters="ŚŠŞẞ" />
+        <Key android:codes="68" android:keyLabel="D" android:popupCharacters="ĎĐ" />
         <Key android:codes="70" android:keyLabel="F" />
-        <Key android:codes="71" android:keyLabel="G" />
+        <Key android:codes="71" android:keyLabel="G" android:popupCharacters="ĞĢ" />
         <Key android:codes="72" android:keyLabel="H" />
         <Key android:codes="74" android:keyLabel="J" />
         <Key android:codes="75" android:keyLabel="K" />
-        <Key android:codes="76" android:keyEdgeFlags="right" android:keyLabel="L" />
+        <Key android:codes="76" android:keyEdgeFlags="right" android:keyLabel="L" android:popupCharacters="ŁĹĽĻ" />
     </Row>
 
     <Row>
@@ -57,19 +57,19 @@
             android:keyEdgeFlags="left"
             android:keyLabel="Sym"
             android:keyWidth="12%p" />
-        <Key android:codes="90" android:keyLabel="Z" />
+        <Key android:codes="90" android:keyLabel="Z" android:popupCharacters="ŽŹŻ" />
         <Key android:codes="88" android:keyLabel="X" />
-        <Key android:codes="67" android:keyLabel="C" />
+        <Key android:codes="67" android:keyLabel="C" android:popupCharacters="ÇĆČĊ" />
         <Key android:codes="86" android:keyLabel="V" />
         <Key android:codes="66" android:keyLabel="B" />
-        <Key android:codes="78" android:keyLabel="N" />
+        <Key android:codes="78" android:keyLabel="N" android:popupCharacters="ÑŃŇ" />
         <Key android:codes="77" android:keyLabel="M" />
         <Key
             android:codes="-5"
             android:isModifier="true"
             android:keyEdgeFlags="right"
             android:keyLabel="⌫"
-            android:keyWidth="12%p" />
+            android:keyWidth="12%p" android:isRepeatable="true" />
     </Row>
 
     <Row>
