@@ -142,6 +142,7 @@
                 android:layout_height="216dp"
                 android:labelTextSize="20sp"
                 android:keyTextSize="20sp"
+                android:popupLayout="@xml/keyboard_popup"
                 android:shadowColor="#33000000"
                 android:shadowRadius="1" />
         </LinearLayout>
