@@ -21,11 +21,16 @@
     <string name="sidebar_quick_actions">Ações rápidas</string>
     <string name="sidebar_layout">Layout</string>
     <string name="sidebar_typing">Digitação</string>
+    <string name="sidebar_edit">Edição</string>
     <string name="sidebar_emoji">Emojis</string>
     <string name="sidebar_clipboard">Clipboard</string>
     <string name="sidebar_translate">Traduzir</string>
     <string name="sidebar_settings">Ajustes</string>
     <string name="sidebar_one_hand">Modo uma mão</string>
+    <string name="sidebar_select_all">Tudo</string>
+    <string name="sidebar_cut">Cortar</string>
+    <string name="sidebar_copy">Copiar</string>
+    <string name="sidebar_paste">Colar</string>
     <string name="sidebar_on">Ligado</string>
     <string name="sidebar_off">Desligado</string>
 

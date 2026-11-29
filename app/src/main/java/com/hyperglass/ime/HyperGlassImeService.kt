@@ -633,9 +633,17 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         root.findViewById<View?>(R.id.sidebarOneHand)?.setOnClickListener { cycleOneHand(); updateSidebarState() }
         root.findViewById<View?>(R.id.sidebarNumberRow)?.setOnClickListener { toggleNumberRow(); updateSidebarState() }
         root.findViewById<View?>(R.id.sidebarResize)?.setOnClickListener { cycleKeyHeight(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarLandscapeHeight)?.setOnClickListener { cycleLandscapeHeight(); updateSidebarState() }
         root.findViewById<View?>(R.id.sidebarSound)?.setOnClickListener { togglePref(PrefKeys.SOUND); updateSidebarState() }
         root.findViewById<View?>(R.id.sidebarVibrate)?.setOnClickListener { togglePref(PrefKeys.VIBRATE); updateSidebarState() }
         root.findViewById<View?>(R.id.sidebarSuggestions)?.setOnClickListener { togglePref(PrefKeys.SUGGESTIONS); updateSuggestions(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarAutoCap)?.setOnClickListener { togglePref(PrefKeys.AUTO_CAP); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarKeyPreview)?.setOnClickListener { toggleKeyPreview(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarLanguage)?.setOnClickListener { cycleLanguage(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarSelectAll)?.setOnClickListener { editorAction(android.R.id.selectAll); hideSidebar() }
+        root.findViewById<View?>(R.id.sidebarCut)?.setOnClickListener { editorAction(android.R.id.cut); hideSidebar() }
+        root.findViewById<View?>(R.id.sidebarCopy)?.setOnClickListener { editorAction(android.R.id.copy); hideSidebar() }
+        root.findViewById<View?>(R.id.sidebarPaste)?.setOnClickListener { editorAction(android.R.id.paste); hideSidebar() }
         root.findViewById<View?>(R.id.sidebarTheme)?.setOnClickListener { cycleTheme(); updateSidebarState() }
     }
 
@@ -698,6 +706,40 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         refreshKeyboardSize()
     }
 
+    private fun cycleLandscapeHeight() {
+        val values = resources.getStringArray(R.array.landscape_height_values)
+        val current = prefs.getString(PrefKeys.LANDSCAPE_HEIGHT, "48") ?: "48"
+        val index = values.indexOf(current)
+        val next = values[(if (index < 0) 1 else index + 1) % values.size]
+        prefs.edit().putString(PrefKeys.LANDSCAPE_HEIGHT, next).apply()
+        refreshKeyboardSize()
+    }
+
+    private fun toggleKeyPreview() {
+        val current = prefs.getBoolean(PrefKeys.KEY_PREVIEW, false)
+        prefs.edit().putBoolean(PrefKeys.KEY_PREVIEW, !current).apply()
+        keyboardView?.isPreviewEnabled = !current
+    }
+
+    private fun cycleLanguage() {
+        val values = resources.getStringArray(R.array.language_values)
+        val current = prefs.getString(PrefKeys.LANGUAGE, "pt") ?: "pt"
+        val index = values.indexOf(current)
+        val next = values[(if (index < 0) 0 else index + 1) % values.size]
+        prefs.edit().putString(PrefKeys.LANGUAGE, next).apply()
+        updateSuggestions()
+    }
+
+    private fun editorAction(action: Int) {
+        val ic = currentInputConnection ?: return
+        when (action) {
+            android.R.id.selectAll -> ic.performContextMenuAction(android.R.id.selectAll)
+            android.R.id.cut -> ic.performContextMenuAction(android.R.id.cut)
+            android.R.id.copy -> ic.performContextMenuAction(android.R.id.copy)
+            android.R.id.paste -> ic.performContextMenuAction(android.R.id.paste)
+        }
+    }
+
     private fun updateSidebarState() {
         val panel = sidebarPanel ?: return
         val on = getString(R.string.sidebar_on)
@@ -705,6 +747,8 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         panel.findViewById<TextView?>(R.id.sidebarSoundValue)?.text = if (prefs.getBoolean(PrefKeys.SOUND, true)) on else off
         panel.findViewById<TextView?>(R.id.sidebarVibrateValue)?.text = if (prefs.getBoolean(PrefKeys.VIBRATE, true)) on else off
         panel.findViewById<TextView?>(R.id.sidebarSuggestionsValue)?.text = if (prefs.getBoolean(PrefKeys.SUGGESTIONS, true)) on else off
+        panel.findViewById<TextView?>(R.id.sidebarAutoCapValue)?.text = if (prefs.getBoolean(PrefKeys.AUTO_CAP, true)) on else off
+        panel.findViewById<TextView?>(R.id.sidebarKeyPreviewValue)?.text = if (prefs.getBoolean(PrefKeys.KEY_PREVIEW, false)) on else off
         panel.findViewById<TextView?>(R.id.sidebarNumberRowValue)?.text = if (prefs.getBoolean(PrefKeys.NUMBER_ROW, false)) on else off
 
         val oneHand = when (prefs.getString(PrefKeys.ONE_HAND, "off") ?: "off") {
@@ -721,6 +765,20 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         }
         panel.findViewById<TextView?>(R.id.sidebarResizeValue)?.text = keyHeight
 
+        val landscape = when (prefs.getString(PrefKeys.LANDSCAPE_HEIGHT, "48") ?: "48") {
+            "40" -> getString(R.string.landscape_height_small)
+            "56" -> getString(R.string.landscape_height_large)
+            "64" -> getString(R.string.landscape_height_extra)
+            else -> getString(R.string.landscape_height_normal)
+        }
+        panel.findViewById<TextView?>(R.id.sidebarLandscapeHeightValue)?.text = landscape
+
+        val lang = when (prefs.getString(PrefKeys.LANGUAGE, "pt") ?: "pt") {
+            "en" -> getString(R.string.language_en)
+            else -> getString(R.string.language_pt)
+        }
+        panel.findViewById<TextView?>(R.id.sidebarLanguageValue)?.text = lang
+
         val themeValue = prefs.getString(PrefKeys.THEME, "system") ?: "system"
         val themeIdx = resources.getStringArray(R.array.theme_values).indexOf(themeValue)
         val themeLabel = resources.getStringArray(R.array.theme_entries).getOrElse(themeIdx) { getString(R.string.theme_system) }
@@ -731,19 +789,23 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         panel.setBackgroundResource(bg)
         val textIds = intArrayOf(
             R.id.sidebarTitle, R.id.sidebarSubtitle, R.id.sidebarClose,
-            R.id.sidebarSectionQuick, R.id.sidebarSectionLayout, R.id.sidebarSectionTyping, R.id.sidebarSectionTheme,
+            R.id.sidebarSectionQuick, R.id.sidebarSectionLayout, R.id.sidebarSectionTyping, R.id.sidebarSectionEdit, R.id.sidebarSectionTheme,
             R.id.sidebarEmojiLabel, R.id.sidebarClipboardLabel, R.id.sidebarTranslateLabel, R.id.sidebarSettingsLabel,
             R.id.sidebarOneHandLabel, R.id.sidebarOneHandValue, R.id.sidebarNumberRowLabel, R.id.sidebarNumberRowValue,
-            R.id.sidebarResizeLabel, R.id.sidebarResizeValue, R.id.sidebarSoundLabel, R.id.sidebarSoundValue,
-            R.id.sidebarVibrateLabel, R.id.sidebarVibrateValue, R.id.sidebarSuggestionsLabel, R.id.sidebarSuggestionsValue,
+            R.id.sidebarResizeLabel, R.id.sidebarResizeValue, R.id.sidebarLandscapeHeightLabel, R.id.sidebarLandscapeHeightValue,
+            R.id.sidebarSoundLabel, R.id.sidebarSoundValue, R.id.sidebarVibrateLabel, R.id.sidebarVibrateValue,
+            R.id.sidebarSuggestionsLabel, R.id.sidebarSuggestionsValue, R.id.sidebarAutoCapLabel, R.id.sidebarAutoCapValue,
+            R.id.sidebarKeyPreviewLabel, R.id.sidebarKeyPreviewValue, R.id.sidebarLanguageLabel, R.id.sidebarLanguageValue,
+            R.id.sidebarSelectAllLabel, R.id.sidebarCutLabel, R.id.sidebarCopyLabel, R.id.sidebarPasteLabel,
             R.id.sidebarThemeLabel, R.id.sidebarThemeValue
         )
         textIds.forEach { id -> panel.findViewById<TextView?>(id)?.setTextColor(textColor) }
         val itemBg = if (darkTheme) R.drawable.sidebar_item_bg else R.drawable.sidebar_item_bg_light
         val itemIds = intArrayOf(
             R.id.sidebarClose, R.id.sidebarEmoji, R.id.sidebarClipboard, R.id.sidebarTranslate, R.id.sidebarSettings,
-            R.id.sidebarOneHand, R.id.sidebarNumberRow, R.id.sidebarResize, R.id.sidebarSound, R.id.sidebarVibrate,
-            R.id.sidebarSuggestions, R.id.sidebarTheme
+            R.id.sidebarOneHand, R.id.sidebarNumberRow, R.id.sidebarResize, R.id.sidebarLandscapeHeight,
+            R.id.sidebarSound, R.id.sidebarVibrate, R.id.sidebarSuggestions, R.id.sidebarAutoCap, R.id.sidebarKeyPreview, R.id.sidebarLanguage,
+            R.id.sidebarSelectAll, R.id.sidebarCut, R.id.sidebarCopy, R.id.sidebarPaste, R.id.sidebarTheme
         )
         itemIds.forEach { id -> panel.findViewById<View?>(id)?.setBackgroundResource(itemBg) }
     }

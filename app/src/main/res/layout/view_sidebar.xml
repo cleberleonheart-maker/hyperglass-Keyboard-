@@ -123,6 +123,14 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <LinearLayout android:id="@+id/sidebarLandscapeHeight" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="⤢" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarLandscapeHeightLabel" style="@style/SidebarRowLabel" android:text="@string/pref_landscape_height_title" />
+                    <TextView android:id="@+id/sidebarLandscapeHeightValue" style="@style/SidebarRowValue" android:text="@string/landscape_height_normal" />
+                </LinearLayout>
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/sidebarSectionTyping"
                 style="@style/SidebarSectionLabel"
@@ -151,6 +159,62 @@
                     <TextView android:id="@+id/sidebarSuggestionsValue" style="@style/SidebarRowValue" android:text="@string/sidebar_on" />
                 </LinearLayout>
             </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarAutoCap" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="Aa" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarAutoCapLabel" style="@style/SidebarRowLabel" android:text="@string/pref_auto_cap_title" />
+                    <TextView android:id="@+id/sidebarAutoCapValue" style="@style/SidebarRowValue" android:text="@string/sidebar_on" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarKeyPreview" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="◻" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarKeyPreviewLabel" style="@style/SidebarRowLabel" android:text="@string/pref_key_preview_title" />
+                    <TextView android:id="@+id/sidebarKeyPreviewValue" style="@style/SidebarRowValue" android:text="@string/sidebar_off" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarLanguage" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="文" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarLanguageLabel" style="@style/SidebarRowLabel" android:text="@string/pref_language_title" />
+                    <TextView android:id="@+id/sidebarLanguageValue" style="@style/SidebarRowValue" android:text="@string/language_pt" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sidebarSectionEdit"
+                style="@style/SidebarSectionLabel"
+                android:text="@string/sidebar_edit" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:useDefaultMargins="false">
+
+                <LinearLayout android:id="@+id/sidebarSelectAll" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="⌖" />
+                    <TextView android:id="@+id/sidebarSelectAllLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_select_all" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarCut" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="✂" />
+                    <TextView android:id="@+id/sidebarCutLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_cut" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarCopy" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="⧉" />
+                    <TextView android:id="@+id/sidebarCopyLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_copy" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarPaste" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="⎘" />
+                    <TextView android:id="@+id/sidebarPasteLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_paste" />
+                </LinearLayout>
+            </GridLayout>
 
             <TextView
                 android:id="@+id/sidebarSectionTheme"
