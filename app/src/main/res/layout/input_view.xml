@@ -17,6 +17,15 @@
         android:paddingEnd="6dp">
 
         <TextView
+            android:id="@+id/btnSidebar"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:text="☰"
+            android:textColor="#1B2733"
+            android:textSize="20sp" />
+
+        <TextView
             android:id="@+id/suggestion1"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -111,18 +120,49 @@
     </LinearLayout>
 
     <FrameLayout
-        android:id="@+id/panelContainer"
+        android:id="@+id/contentArea"
         android:layout_width="match_parent"
-        android:layout_height="216dp"
-        android:visibility="gone" />
+        android:layout_height="wrap_content">
 
-    <com.hyperglass.ime.GlassKeyboardView
-        android:id="@+id/keyboardView"
-        android:layout_width="match_parent"
-        android:layout_height="216dp"
-        android:labelTextSize="20sp"
-        android:keyTextSize="20sp"
-        android:shadowColor="#33000000"
-        android:shadowRadius="1" />
+        <LinearLayout
+            android:id="@+id/keyboardArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/panelContainer"
+                android:layout_width="match_parent"
+                android:layout_height="216dp"
+                android:visibility="gone" />
+
+            <com.hyperglass.ime.GlassKeyboardView
+                android:id="@+id/keyboardView"
+                android:layout_width="match_parent"
+                android:layout_height="216dp"
+                android:labelTextSize="20sp"
+                android:keyTextSize="20sp"
+                android:shadowColor="#33000000"
+                android:shadowRadius="1" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/sidebarScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#33000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/sidebarPanel"
+            layout="@layout/view_sidebar"
+            android:layout_width="290dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:layout_margin="6dp"
+            android:visibility="gone" />
+    </FrameLayout>
 
 </LinearLayout>

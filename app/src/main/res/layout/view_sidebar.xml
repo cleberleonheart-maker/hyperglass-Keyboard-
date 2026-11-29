@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sidebarRoot"
+    android:layout_width="280dp"
+    android:layout_height="match_parent"
+    android:background="@drawable/sidebar_background"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/sidebarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sidebar_title"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/sidebarSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:alpha="0.72"
+                android:text="@string/sidebar_subtitle"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/sidebarClose"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/sidebar_item_bg"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/sidebarSectionQuick"
+                style="@style/SidebarSectionLabel"
+                android:text="@string/sidebar_quick_actions" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:useDefaultMargins="false">
+
+                <LinearLayout android:id="@+id/sidebarEmoji" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="😀" />
+                    <TextView android:id="@+id/sidebarEmojiLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_emoji" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarClipboard" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="📋" />
+                    <TextView android:id="@+id/sidebarClipboardLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_clipboard" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarTranslate" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="🌐" />
+                    <TextView android:id="@+id/sidebarTranslateLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_translate" />
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/sidebarSettings" style="@style/SidebarTile">
+                    <TextView style="@style/SidebarTileIcon" android:text="⚙" />
+                    <TextView android:id="@+id/sidebarSettingsLabel" style="@style/SidebarTileLabel" android:text="@string/sidebar_settings" />
+                </LinearLayout>
+            </GridLayout>
+
+            <TextView
+                android:id="@+id/sidebarSectionLayout"
+                style="@style/SidebarSectionLabel"
+                android:text="@string/sidebar_layout" />
+
+            <LinearLayout android:id="@+id/sidebarOneHand" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="↔" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarOneHandLabel" style="@style/SidebarRowLabel" android:text="@string/sidebar_one_hand" />
+                    <TextView android:id="@+id/sidebarOneHandValue" style="@style/SidebarRowValue" android:text="@string/one_hand_off" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarNumberRow" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="123" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarNumberRowLabel" style="@style/SidebarRowLabel" android:text="@string/pref_number_row_title" />
+                    <TextView android:id="@+id/sidebarNumberRowValue" style="@style/SidebarRowValue" android:text="@string/sidebar_off" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarResize" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="⇕" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarResizeLabel" style="@style/SidebarRowLabel" android:text="@string/pref_key_height_title" />
+                    <TextView android:id="@+id/sidebarResizeValue" style="@style/SidebarRowValue" android:text="@string/key_height_normal" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sidebarSectionTyping"
+                style="@style/SidebarSectionLabel"
+                android:text="@string/sidebar_typing" />
+
+            <LinearLayout android:id="@+id/sidebarSound" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="♪" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarSoundLabel" style="@style/SidebarRowLabel" android:text="@string/pref_sound_title" />
+                    <TextView android:id="@+id/sidebarSoundValue" style="@style/SidebarRowValue" android:text="@string/sidebar_on" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarVibrate" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="〰" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarVibrateLabel" style="@style/SidebarRowLabel" android:text="@string/pref_vibrate_title" />
+                    <TextView android:id="@+id/sidebarVibrateValue" style="@style/SidebarRowValue" android:text="@string/sidebar_on" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/sidebarSuggestions" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="✦" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarSuggestionsLabel" style="@style/SidebarRowLabel" android:text="@string/pref_suggestions_title" />
+                    <TextView android:id="@+id/sidebarSuggestionsValue" style="@style/SidebarRowValue" android:text="@string/sidebar_on" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sidebarSectionTheme"
+                style="@style/SidebarSectionLabel"
+                android:text="@string/category_appearance" />
+
+            <LinearLayout android:id="@+id/sidebarTheme" style="@style/SidebarRow">
+                <TextView style="@style/SidebarRowIcon" android:text="◐" />
+                <LinearLayout style="@style/SidebarRowTextWrap">
+                    <TextView android:id="@+id/sidebarThemeLabel" style="@style/SidebarRowLabel" android:text="@string/pref_theme_title" />
+                    <TextView android:id="@+id/sidebarThemeValue" style="@style/SidebarRowValue" android:text="@string/theme_system" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

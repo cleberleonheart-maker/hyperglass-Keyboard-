@@ -16,6 +16,19 @@
     <string name="clipboard_title">Área de transferência</string>
     <string name="clipboard_clear">Limpar</string>
 
+    <string name="sidebar_title">HyperGlass</string>
+    <string name="sidebar_subtitle">Painel rápido</string>
+    <string name="sidebar_quick_actions">Ações rápidas</string>
+    <string name="sidebar_layout">Layout</string>
+    <string name="sidebar_typing">Digitação</string>
+    <string name="sidebar_emoji">Emojis</string>
+    <string name="sidebar_clipboard">Clipboard</string>
+    <string name="sidebar_translate">Traduzir</string>
+    <string name="sidebar_settings">Ajustes</string>
+    <string name="sidebar_one_hand">Modo uma mão</string>
+    <string name="sidebar_on">Ligado</string>
+    <string name="sidebar_off">Desligado</string>
+
     <string name="category_appearance">Aparência</string>
     <string name="category_behavior">Comportamento</string>
     <string name="category_setup">Configuração</string>

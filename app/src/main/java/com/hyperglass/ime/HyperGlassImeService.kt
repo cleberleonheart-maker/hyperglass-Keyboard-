@@ -60,6 +60,10 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
     private var wrapperView: FrameLayout? = null
     private var keyboardView: GlassKeyboardView? = null
     private var panelContainer: FrameLayout? = null
+    private var contentArea: FrameLayout? = null
+    private var sidebarPanel: View? = null
+    private var sidebarScrim: View? = null
+    private var sidebarVisible = false
     private val suggestionViews = arrayOfNulls<TextView>(3)
     private val toolbarViews = mutableListOf<TextView>()
     private var currentKeyboard: Keyboard? = null
@@ -127,6 +131,9 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         rootView = view
         keyboardView = view.findViewById(R.id.keyboardView)
         panelContainer = view.findViewById(R.id.panelContainer)
+        contentArea = view.findViewById(R.id.contentArea)
+        sidebarPanel = view.findViewById(R.id.sidebarPanel)
+        sidebarScrim = view.findViewById(R.id.sidebarScrim)
 
         suggestionViews[0] = view.findViewById(R.id.suggestion1)
         suggestionViews[1] = view.findViewById(R.id.suggestion2)
@@ -145,6 +152,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
             textView?.isFocusable = false
         }
 
+        val sidebarButton = view.findViewById<TextView>(R.id.btnSidebar)
         val emojiButton = view.findViewById<TextView>(R.id.btnEmoji)
         val clipboardButton = view.findViewById<TextView>(R.id.btnClipboard)
         val settingsButton = view.findViewById<TextView>(R.id.btnSettings)
@@ -153,13 +161,17 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         val translateButton = view.findViewById<TextView>(R.id.btnTranslate)
 
         toolbarViews.clear()
-        toolbarViews.addAll(listOf(emojiButton, clipboardButton, settingsButton, themeButton, oneHandButton, translateButton))
-        emojiButton.setOnClickListener { togglePanel(PanelState.EMOJI) }
-        clipboardButton.setOnClickListener { togglePanel(PanelState.CLIPBOARD) }
-        settingsButton.setOnClickListener { openSettings() }
-        themeButton.setOnClickListener { cycleTheme() }
-        oneHandButton.setOnClickListener { cycleOneHand() }
-        translateButton.setOnClickListener { openTranslator() }
+        toolbarViews.addAll(listOf(sidebarButton, emojiButton, clipboardButton, settingsButton, themeButton, oneHandButton, translateButton))
+        sidebarButton.setOnClickListener { runCatching { toggleSidebar() } }
+        emojiButton.setOnClickListener { runCatching { togglePanel(PanelState.EMOJI) } }
+        clipboardButton.setOnClickListener { runCatching { togglePanel(PanelState.CLIPBOARD) } }
+        settingsButton.setOnClickListener { runCatching { openSettings() } }
+        themeButton.setOnClickListener { runCatching { cycleTheme() } }
+        oneHandButton.setOnClickListener { runCatching { cycleOneHand() } }
+        translateButton.setOnClickListener { runCatching { openTranslator() } }
+
+        sidebarScrim?.setOnClickListener { runCatching { hideSidebar() } }
+        runCatching { bindSidebarActions(view) }
 
         keyboardView?.let {
             it.setOnKeyboardActionListener(this)
@@ -173,6 +185,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         switchToLetters()
         applyNavigationBarInsets()
         applyOneHand()
+        runCatching { updateSidebarState() }
         val wrapper = FrameLayout(this)
         wrapperView = wrapper
         wrapper.layoutParams = FrameLayout.LayoutParams(
@@ -260,6 +273,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         panelContainer?.removeAllViews()
         panelContainer?.visibility = View.GONE
         keyboardView?.visibility = View.VISIBLE
+        hideSidebar()
         keyboardView?.isPreviewEnabled = prefs.getBoolean(PrefKeys.KEY_PREVIEW, false)
         symbolsPage = 0
 
@@ -299,81 +313,87 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
     }
 
     override fun onKey(primaryCode: Int, keyCodes: IntArray?) {
-        Log.d(TAG, "onKey: $primaryCode")
-        val connection = currentInputConnection ?: return
-        when (primaryCode) {
-            Keyboard.KEYCODE_DELETE -> {
-                Log.d(TAG, "delete pressed")
-                if (connection.getSelectedText(0).isNullOrEmpty()) {
-                    connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
-                    connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
-                } else {
-                    connection.commitText("", 0)
+        try {
+            Log.d(TAG, "onKey: $primaryCode")
+            val connection = currentInputConnection ?: return
+            when (primaryCode) {
+                Keyboard.KEYCODE_DELETE -> {
+                    if (connection.getSelectedText(0).isNullOrEmpty()) {
+                        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
+                        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
+                    } else {
+                        connection.commitText("", 0)
+                    }
+                    updateSuggestions()
                 }
-                updateSuggestions()
-            }
 
-            Keyboard.KEYCODE_SHIFT -> toggleShift()
+                Keyboard.KEYCODE_SHIFT -> toggleShift()
 
-            Keyboard.KEYCODE_MODE_CHANGE -> {
-                symbolsPage = 0
-                switchToLetters()
-            }
-
-            KEYCODE_NUMBERS -> {
-                symbolsPage = 0
-                setKeyboard(R.xml.keyboard_numbers)
-            }
-
-            KEYCODE_SYMBOLS -> {
-                symbolsPage = 1
-                setKeyboard(R.xml.keyboard_symbols)
-            }
-
-            KEYCODE_NEXT_SYMBOLS -> {
-                val target = if (symbolsPage == 1) R.xml.keyboard_symbols2 else R.xml.keyboard_symbols
-                symbolsPage = if (symbolsPage == 1) 2 else 1
-                setKeyboard(target)
-            }
-
-            KEYCODE_ENTER -> {
-                val action = currentInputEditorInfo?.imeOptions?.and(ACTION_MASK)
-                    ?: EditorInfo.IME_ACTION_UNSPECIFIED
-                if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
-                    connection.performEditorAction(action)
-                } else {
-                    connection.commitText("\n", 1)
-                }
-                updateSuggestions()
-            }
-
-            KEYCODE_SPACE -> {
-                connection.commitText(" ", 1)
-                updateSuggestions()
-            }
-
-            KEYCODE_EMOJI -> togglePanel(PanelState.EMOJI)
-            KEYCODE_CLIPBOARD -> togglePanel(PanelState.CLIPBOARD)
-            KEYCODE_SETTINGS -> openSettings()
-            KEYCODE_THEME -> cycleTheme()
-            KEYCODE_ONE_HAND -> cycleOneHand()
-
-            else -> {
-                val character = primaryCode.toChar().toString()
-                val text = if (shift != ShiftState.OFF) character.uppercase() else character
-                connection.commitText(text, 1)
-                if (shift == ShiftState.ON) {
-                    shift = ShiftState.OFF
+                Keyboard.KEYCODE_MODE_CHANGE -> {
+                    symbolsPage = 0
                     switchToLetters()
                 }
-                updateSuggestions()
+
+                KEYCODE_NUMBERS -> {
+                    symbolsPage = 0
+                    setKeyboard(R.xml.keyboard_numbers)
+                }
+
+                KEYCODE_SYMBOLS -> {
+                    symbolsPage = 1
+                    setKeyboard(R.xml.keyboard_symbols)
+                }
+
+                KEYCODE_NEXT_SYMBOLS -> {
+                    val target = if (symbolsPage == 1) R.xml.keyboard_symbols2 else R.xml.keyboard_symbols
+                    symbolsPage = if (symbolsPage == 1) 2 else 1
+                    setKeyboard(target)
+                }
+
+                KEYCODE_ENTER -> {
+                    val action = currentInputEditorInfo?.imeOptions?.and(ACTION_MASK)
+                        ?: EditorInfo.IME_ACTION_UNSPECIFIED
+                    if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
+                        connection.performEditorAction(action)
+                    } else {
+                        connection.commitText("\n", 1)
+                    }
+                    updateSuggestions()
+                }
+
+                KEYCODE_SPACE -> {
+                    connection.commitText(" ", 1)
+                    updateSuggestions()
+                }
+
+                KEYCODE_EMOJI -> togglePanel(PanelState.EMOJI)
+                KEYCODE_CLIPBOARD -> togglePanel(PanelState.CLIPBOARD)
+                KEYCODE_SETTINGS -> openSettings()
+                KEYCODE_THEME -> cycleTheme()
+                KEYCODE_ONE_HAND -> cycleOneHand()
+
+                else -> {
+                    val character = primaryCode.toChar().toString()
+                    val text = if (shift != ShiftState.OFF) character.uppercase() else character
+                    connection.commitText(text, 1)
+                    if (shift == ShiftState.ON) {
+                        shift = ShiftState.OFF
+                        switchToLetters()
+                    }
+                    updateSuggestions()
+                }
             }
+        } catch (e: Throwable) {
+            Log.e(TAG, "onKey crash", e)
         }
     }
 
     override fun onPress(primaryCode: Int) {
-        playClickSound()
-        vibrate()
+        try {
+            playClickSound()
+            vibrate()
+        } catch (_: Throwable) {
+        }
     }
 
     override fun onRelease(primaryCode: Int) = Unit
@@ -493,6 +513,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
     }
 
     private fun togglePanel(target: PanelState) {
+        hideSidebar()
         if (panel == target) {
             hidePanel()
             return
@@ -603,7 +624,132 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         }
     }
 
+    private fun bindSidebarActions(root: View) {
+        root.findViewById<View?>(R.id.sidebarClose)?.setOnClickListener { hideSidebar() }
+        root.findViewById<View?>(R.id.sidebarEmoji)?.setOnClickListener { hideSidebar(); togglePanel(PanelState.EMOJI) }
+        root.findViewById<View?>(R.id.sidebarClipboard)?.setOnClickListener { hideSidebar(); togglePanel(PanelState.CLIPBOARD) }
+        root.findViewById<View?>(R.id.sidebarTranslate)?.setOnClickListener { hideSidebar(); openTranslator() }
+        root.findViewById<View?>(R.id.sidebarSettings)?.setOnClickListener { hideSidebar(); openSettings() }
+        root.findViewById<View?>(R.id.sidebarOneHand)?.setOnClickListener { cycleOneHand(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarNumberRow)?.setOnClickListener { toggleNumberRow(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarResize)?.setOnClickListener { cycleKeyHeight(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarSound)?.setOnClickListener { togglePref(PrefKeys.SOUND); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarVibrate)?.setOnClickListener { togglePref(PrefKeys.VIBRATE); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarSuggestions)?.setOnClickListener { togglePref(PrefKeys.SUGGESTIONS); updateSuggestions(); updateSidebarState() }
+        root.findViewById<View?>(R.id.sidebarTheme)?.setOnClickListener { cycleTheme(); updateSidebarState() }
+    }
+
+    private fun toggleSidebar() {
+        if (sidebarVisible) hideSidebar() else showSidebar()
+    }
+
+    private fun showSidebar() {
+        runCatching { updateSidebarState() }
+        val scrim = sidebarScrim ?: return
+        val panel = sidebarPanel ?: return
+        scrim.visibility = View.VISIBLE
+        panel.visibility = View.VISIBLE
+        panel.bringToFront()
+        panel.alpha = 0f
+        val startX = if (panel.width > 0) -panel.width.toFloat() else -dp(280f).toFloat()
+        panel.translationX = startX
+        panel.animate().cancel()
+        panel.animate().translationX(0f).alpha(1f).setDuration(180L).start()
+        sidebarVisible = true
+    }
+
+    private fun hideSidebar() {
+        val panel = sidebarPanel
+        val scrim = sidebarScrim
+        if (panel == null || !sidebarVisible) {
+            scrim?.visibility = View.GONE
+            panel?.visibility = View.GONE
+            sidebarVisible = false
+            return
+        }
+        panel.animate().cancel()
+        val endX = if (panel.width > 0) -panel.width.toFloat() else -dp(280f).toFloat()
+        panel.animate().translationX(endX).alpha(0f).setDuration(150L).withEndAction {
+            panel.visibility = View.GONE
+            panel.translationX = 0f
+            panel.alpha = 1f
+            scrim?.visibility = View.GONE
+        }.start()
+        sidebarVisible = false
+    }
+
+    private fun togglePref(key: String, default: Boolean = true) {
+        val current = prefs.getBoolean(key, default)
+        prefs.edit().putBoolean(key, !current).apply()
+    }
+
+    private fun toggleNumberRow() {
+        val current = prefs.getBoolean(PrefKeys.NUMBER_ROW, false)
+        prefs.edit().putBoolean(PrefKeys.NUMBER_ROW, !current).apply()
+        switchToLetters()
+    }
+
+    private fun cycleKeyHeight() {
+        val values = resources.getStringArray(R.array.key_height_values)
+        val current = prefs.getString(PrefKeys.KEY_HEIGHT, "54") ?: "54"
+        val index = values.indexOf(current)
+        val next = values[(if (index < 0) 1 else index + 1) % values.size]
+        prefs.edit().putString(PrefKeys.KEY_HEIGHT, next).apply()
+        refreshKeyboardSize()
+    }
+
+    private fun updateSidebarState() {
+        val panel = sidebarPanel ?: return
+        val on = getString(R.string.sidebar_on)
+        val off = getString(R.string.sidebar_off)
+        panel.findViewById<TextView?>(R.id.sidebarSoundValue)?.text = if (prefs.getBoolean(PrefKeys.SOUND, true)) on else off
+        panel.findViewById<TextView?>(R.id.sidebarVibrateValue)?.text = if (prefs.getBoolean(PrefKeys.VIBRATE, true)) on else off
+        panel.findViewById<TextView?>(R.id.sidebarSuggestionsValue)?.text = if (prefs.getBoolean(PrefKeys.SUGGESTIONS, true)) on else off
+        panel.findViewById<TextView?>(R.id.sidebarNumberRowValue)?.text = if (prefs.getBoolean(PrefKeys.NUMBER_ROW, false)) on else off
+
+        val oneHand = when (prefs.getString(PrefKeys.ONE_HAND, "off") ?: "off") {
+            "left" -> getString(R.string.one_hand_left)
+            "right" -> getString(R.string.one_hand_right)
+            else -> getString(R.string.one_hand_off)
+        }
+        panel.findViewById<TextView?>(R.id.sidebarOneHandValue)?.text = oneHand
+
+        val keyHeight = when (prefs.getString(PrefKeys.KEY_HEIGHT, "54") ?: "54") {
+            "48" -> getString(R.string.key_height_compact)
+            "62" -> getString(R.string.key_height_tall)
+            else -> getString(R.string.key_height_normal)
+        }
+        panel.findViewById<TextView?>(R.id.sidebarResizeValue)?.text = keyHeight
+
+        val themeValue = prefs.getString(PrefKeys.THEME, "system") ?: "system"
+        val themeIdx = resources.getStringArray(R.array.theme_values).indexOf(themeValue)
+        val themeLabel = resources.getStringArray(R.array.theme_entries).getOrElse(themeIdx) { getString(R.string.theme_system) }
+        panel.findViewById<TextView?>(R.id.sidebarThemeValue)?.text = themeLabel
+
+        val textColor = if (darkTheme) Color.WHITE else 0xFF1B2733.toInt()
+        val bg = if (darkTheme) R.drawable.sidebar_background else R.drawable.sidebar_background_light
+        panel.setBackgroundResource(bg)
+        val textIds = intArrayOf(
+            R.id.sidebarTitle, R.id.sidebarSubtitle, R.id.sidebarClose,
+            R.id.sidebarSectionQuick, R.id.sidebarSectionLayout, R.id.sidebarSectionTyping, R.id.sidebarSectionTheme,
+            R.id.sidebarEmojiLabel, R.id.sidebarClipboardLabel, R.id.sidebarTranslateLabel, R.id.sidebarSettingsLabel,
+            R.id.sidebarOneHandLabel, R.id.sidebarOneHandValue, R.id.sidebarNumberRowLabel, R.id.sidebarNumberRowValue,
+            R.id.sidebarResizeLabel, R.id.sidebarResizeValue, R.id.sidebarSoundLabel, R.id.sidebarSoundValue,
+            R.id.sidebarVibrateLabel, R.id.sidebarVibrateValue, R.id.sidebarSuggestionsLabel, R.id.sidebarSuggestionsValue,
+            R.id.sidebarThemeLabel, R.id.sidebarThemeValue
+        )
+        textIds.forEach { id -> panel.findViewById<TextView?>(id)?.setTextColor(textColor) }
+        val itemBg = if (darkTheme) R.drawable.sidebar_item_bg else R.drawable.sidebar_item_bg_light
+        val itemIds = intArrayOf(
+            R.id.sidebarClose, R.id.sidebarEmoji, R.id.sidebarClipboard, R.id.sidebarTranslate, R.id.sidebarSettings,
+            R.id.sidebarOneHand, R.id.sidebarNumberRow, R.id.sidebarResize, R.id.sidebarSound, R.id.sidebarVibrate,
+            R.id.sidebarSuggestions, R.id.sidebarTheme
+        )
+        itemIds.forEach { id -> panel.findViewById<View?>(id)?.setBackgroundResource(itemBg) }
+    }
+
     private fun openSettings() {
+        hideSidebar()
         startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
@@ -631,6 +777,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         keyboardView?.setPalette(darkTheme, palette.top, palette.bottom, palette.stroke)
         keyboardView?.setTextColor(if (darkTheme) Color.WHITE else 0xFF1B2733.toInt())
         applyWindowBackground()
+        updateSidebarState()
     }
 
     private fun cycleOneHand() {
@@ -642,6 +789,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         }
         prefs.edit().putString(PrefKeys.ONE_HAND, next).apply()
         applyOneHand()
+        updateSidebarState()
     }
 
     private fun applyTheme() {
@@ -675,6 +823,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         val textColor = if (darkTheme) Color.WHITE else 0xFF1B2733.toInt()
         suggestionViews.forEach { it?.setTextColor(textColor) }
         toolbarViews.forEach { it.setTextColor(textColor) }
+        runCatching { updateSidebarState() }
     }
 
     private fun isLandscape(): Boolean {
@@ -692,7 +841,8 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
             ).toInt()
         suggestionViews.forEach { it?.visibility = if (landscape) View.GONE else View.VISIBLE }
         toolbarViews.forEach {
-            it.visibility = if (landscape && it.id != R.id.btnTranslate) View.GONE else View.VISIBLE
+            val keep = it.id == R.id.btnTranslate || it.id == R.id.btnSidebar
+            it.visibility = if (landscape && !keep) View.GONE else View.VISIBLE
         }
     }
 
