@@ -11,8 +11,8 @@ android {
         applicationId = "com.hyperglass.ime"
         minSdk = 24
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 10
+        versionName = "1.0.9"
     }
 
     signingConfigs {

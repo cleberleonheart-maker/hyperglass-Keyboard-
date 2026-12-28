@@ -162,16 +162,16 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
 
         toolbarViews.clear()
         toolbarViews.addAll(listOf(sidebarButton, emojiButton, clipboardButton, settingsButton, themeButton, oneHandButton, translateButton))
-        sidebarButton.setOnClickListener { runCatching { toggleSidebar() } }
-        emojiButton.setOnClickListener { runCatching { togglePanel(PanelState.EMOJI) } }
-        clipboardButton.setOnClickListener { runCatching { togglePanel(PanelState.CLIPBOARD) } }
-        settingsButton.setOnClickListener { runCatching { openSettings() } }
-        themeButton.setOnClickListener { runCatching { cycleTheme() } }
-        oneHandButton.setOnClickListener { runCatching { cycleOneHand() } }
-        translateButton.setOnClickListener { runCatching { openTranslator() } }
+        sidebarButton.setOnClickListener { runLogged("toggleSidebar") { toggleSidebar() } }
+        emojiButton.setOnClickListener { runLogged("togglePanel") { togglePanel(PanelState.EMOJI) } }
+        clipboardButton.setOnClickListener { runLogged("togglePanel") { togglePanel(PanelState.CLIPBOARD) } }
+        settingsButton.setOnClickListener { runLogged("openSettings") { openSettings() } }
+        themeButton.setOnClickListener { runLogged("cycleTheme") { cycleTheme() } }
+        oneHandButton.setOnClickListener { runLogged("cycleOneHand") { cycleOneHand() } }
+        translateButton.setOnClickListener { runLogged("openTranslator") { openTranslator() } }
 
-        sidebarScrim?.setOnClickListener { runCatching { hideSidebar() } }
-        runCatching { bindSidebarActions(view) }
+        sidebarScrim?.setOnClickListener { runLogged("hideSidebar") { hideSidebar() } }
+        runLogged("bindSidebarActions") { bindSidebarActions(view) }
 
         keyboardView?.let {
             it.setOnKeyboardActionListener(this)
@@ -185,7 +185,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         switchToLetters()
         applyNavigationBarInsets()
         applyOneHand()
-        runCatching { updateSidebarState() }
+        runLogged("updateSidebarState") { updateSidebarState() }
         val wrapper = FrameLayout(this)
         wrapperView = wrapper
         wrapper.layoutParams = FrameLayout.LayoutParams(
@@ -624,49 +624,85 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         }
     }
 
+    private fun runLogged(tag: String, block: () -> Unit) {
+        runCatching(block).onFailure { Log.e(TAG, tag, it) }
+    }
+
     private fun bindSidebarActions(root: View) {
-        root.findViewById<View?>(R.id.sidebarClose)?.setOnClickListener { hideSidebar() }
-        root.findViewById<View?>(R.id.sidebarEmoji)?.setOnClickListener { hideSidebar(); togglePanel(PanelState.EMOJI) }
-        root.findViewById<View?>(R.id.sidebarClipboard)?.setOnClickListener { hideSidebar(); togglePanel(PanelState.CLIPBOARD) }
-        root.findViewById<View?>(R.id.sidebarTranslate)?.setOnClickListener { hideSidebar(); openTranslator() }
-        root.findViewById<View?>(R.id.sidebarSettings)?.setOnClickListener { hideSidebar(); openSettings() }
-        root.findViewById<View?>(R.id.sidebarOneHand)?.setOnClickListener { cycleOneHand(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarNumberRow)?.setOnClickListener { toggleNumberRow(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarResize)?.setOnClickListener { cycleKeyHeight(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarLandscapeHeight)?.setOnClickListener { cycleLandscapeHeight(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarSound)?.setOnClickListener { togglePref(PrefKeys.SOUND); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarVibrate)?.setOnClickListener { togglePref(PrefKeys.VIBRATE); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarSuggestions)?.setOnClickListener { togglePref(PrefKeys.SUGGESTIONS); updateSuggestions(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarAutoCap)?.setOnClickListener { togglePref(PrefKeys.AUTO_CAP); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarKeyPreview)?.setOnClickListener { toggleKeyPreview(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarLanguage)?.setOnClickListener { cycleLanguage(); updateSidebarState() }
-        root.findViewById<View?>(R.id.sidebarSelectAll)?.setOnClickListener { editorAction(android.R.id.selectAll); hideSidebar() }
-        root.findViewById<View?>(R.id.sidebarCut)?.setOnClickListener { editorAction(android.R.id.cut); hideSidebar() }
-        root.findViewById<View?>(R.id.sidebarCopy)?.setOnClickListener { editorAction(android.R.id.copy); hideSidebar() }
-        root.findViewById<View?>(R.id.sidebarPaste)?.setOnClickListener { editorAction(android.R.id.paste); hideSidebar() }
-        root.findViewById<View?>(R.id.sidebarTheme)?.setOnClickListener { cycleTheme(); updateSidebarState() }
+        fun action(id: Int, block: () -> Unit) {
+            root.findViewById<View?>(id)?.setOnClickListener { runLogged("sidebarAction:$id", block) }
+        }
+        action(R.id.sidebarClose) { hideSidebar() }
+        action(R.id.sidebarEmoji) { hideSidebar(); togglePanel(PanelState.EMOJI) }
+        action(R.id.sidebarClipboard) { hideSidebar(); togglePanel(PanelState.CLIPBOARD) }
+        action(R.id.sidebarTranslate) { hideSidebar(); openTranslator() }
+        action(R.id.sidebarSettings) { hideSidebar(); openSettings() }
+        action(R.id.sidebarOneHand) { cycleOneHand(); updateSidebarState() }
+        action(R.id.sidebarNumberRow) { toggleNumberRow(); updateSidebarState() }
+        action(R.id.sidebarResize) { cycleKeyHeight(); updateSidebarState() }
+        action(R.id.sidebarLandscapeHeight) { cycleLandscapeHeight(); updateSidebarState() }
+        action(R.id.sidebarSound) { togglePref(PrefKeys.SOUND); updateSidebarState() }
+        action(R.id.sidebarVibrate) { togglePref(PrefKeys.VIBRATE); updateSidebarState() }
+        action(R.id.sidebarSuggestions) { togglePref(PrefKeys.SUGGESTIONS); updateSuggestions(); updateSidebarState() }
+        action(R.id.sidebarAutoCap) { togglePref(PrefKeys.AUTO_CAP); updateSidebarState() }
+        action(R.id.sidebarKeyPreview) { toggleKeyPreview(); updateSidebarState() }
+        action(R.id.sidebarLanguage) { cycleLanguage(); updateSidebarState() }
+        action(R.id.sidebarSelectAll) { editorAction(android.R.id.selectAll); hideSidebar() }
+        action(R.id.sidebarCut) { editorAction(android.R.id.cut); hideSidebar() }
+        action(R.id.sidebarCopy) { editorAction(android.R.id.copy); hideSidebar() }
+        action(R.id.sidebarPaste) { editorAction(android.R.id.paste); hideSidebar() }
+        action(R.id.sidebarTheme) { cycleTheme(); updateSidebarState() }
     }
 
     private fun toggleSidebar() {
+        Log.w(TAG, "toggleSidebar visible=$sidebarVisible")
         if (sidebarVisible) hideSidebar() else showSidebar()
+        runCatching {
+            val btn = rootView?.findViewById<TextView>(R.id.btnSidebar)
+            btn?.text = if (sidebarVisible) "✕" else "☰"
+        }
     }
 
     private fun showSidebar() {
-        runCatching { updateSidebarState() }
-        val scrim = sidebarScrim ?: return
-        val panel = sidebarPanel ?: return
+        runLogged("updateSidebarState") { updateSidebarState() }
+        val scrim = sidebarScrim
+        val panel = sidebarPanel
+        if (scrim == null || panel == null) {
+            Log.w(TAG, "showSidebar views ausentes scrim=$scrim panel=$panel")
+            return
+        }
+        val keyboardArea = rootView?.findViewById<View>(R.id.keyboardArea)
+        val targetHeight = keyboardArea?.height?.takeIf { it > 0 }
+        if (targetHeight != null) {
+            panel.layoutParams = panel.layoutParams.apply { height = targetHeight }
+            scrim.layoutParams = scrim.layoutParams.apply { height = targetHeight }
+        }
         scrim.visibility = View.VISIBLE
         panel.visibility = View.VISIBLE
         panel.bringToFront()
-        panel.alpha = 0f
-        val startX = if (panel.width > 0) -panel.width.toFloat() else -dp(280f).toFloat()
-        panel.translationX = startX
         panel.animate().cancel()
-        panel.animate().translationX(0f).alpha(1f).setDuration(180L).start()
+        panel.alpha = 0f
+        panel.translationX = if (panel.width > 0) -panel.width.toFloat() else -dp(280f).toFloat()
+        panel.post {
+            val area = contentArea
+            if (panel.height <= 0 && area != null && area.height > 0) {
+                panel.layoutParams = panel.layoutParams.apply { height = area.height }
+            }
+            panel.animate()
+                .translationX(0f)
+                .alpha(1f)
+                .setDuration(180L)
+                .withEndAction {
+                    panel.translationX = 0f
+                    panel.alpha = 1f
+                }
+                .start()
+        }
         sidebarVisible = true
     }
 
     private fun hideSidebar() {
+        runCatching { rootView?.findViewById<TextView>(R.id.btnSidebar)?.text = "☰" }
         val panel = sidebarPanel
         val scrim = sidebarScrim
         if (panel == null || !sidebarVisible) {
@@ -675,6 +711,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
             sidebarVisible = false
             return
         }
+        sidebarVisible = false
         panel.animate().cancel()
         val endX = if (panel.width > 0) -panel.width.toFloat() else -dp(280f).toFloat()
         panel.animate().translationX(endX).alpha(0f).setDuration(150L).withEndAction {
@@ -683,7 +720,6 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
             panel.alpha = 1f
             scrim?.visibility = View.GONE
         }.start()
-        sidebarVisible = false
     }
 
     private fun togglePref(key: String, default: Boolean = true) {
@@ -885,7 +921,7 @@ class HyperGlassImeService : InputMethodService(), KeyboardView.OnKeyboardAction
         val textColor = if (darkTheme) Color.WHITE else 0xFF1B2733.toInt()
         suggestionViews.forEach { it?.setTextColor(textColor) }
         toolbarViews.forEach { it.setTextColor(textColor) }
-        runCatching { updateSidebarState() }
+        runLogged("updateSidebarState") { updateSidebarState() }
     }
 
     private fun isLandscape(): Boolean {
